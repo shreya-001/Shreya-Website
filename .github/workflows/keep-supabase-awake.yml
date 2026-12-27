@@ -1,0 +1,16 @@
+# Free Supabase projects pause after a week without activity; one small read every 3 days keeps the Lantern Library awake.
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: "17 14 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read the public reading log
+        run: |
+          curl -fsS "https://ydgkyhbgverxmfjaqkaf.supabase.co/rest/v1/public_reading?id=eq.public&select=updated_at" \
+            -H "apikey: sb_publishable_ITam3Xk9Q9oy76KpN_6RIg_mD2Ypyzk"
